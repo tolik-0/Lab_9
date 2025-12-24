@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+*.user
+*.rsuser
+*.suo
+*.cache
+*.pdb
+*.mdb
+*.log
+*.tmp
+*.DS_Store
