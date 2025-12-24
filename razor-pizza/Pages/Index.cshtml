@@ -1,0 +1,14 @@
+﻿@page
+@model razor_pizza.Pages.IndexModel
+<style>
+  :root { --bg:#0b1224; --panel:#0f172a; --border:#1f2937; --text:#e5e7eb; --accent:#8b5cf6; }
+  body { background: var(--bg); color: var(--text); font-family:"Segoe UI",system-ui,sans-serif; }
+  .wrap { max-width: 640px; margin: 2rem auto; padding: 1.25rem; border:1px solid var(--border); border-radius:14px; background: linear-gradient(145deg,#111827,#0b1224); box-shadow:0 22px 55px rgba(0,0,0,0.45); }
+  a { color:#38bdf8; text-decoration:none; font-weight:600; }
+  a:hover { text-decoration: underline; }
+</style>
+<div class="wrap">
+  <h1>Ласкаво просимо до Razor Pizza</h1>
+  <p>Проста демонстрація Razor Pages для управління списком піц.</p>
+  <p><a asp-page="/Pizzas/Index">Перейти до списку піц</a></p>
+</div>

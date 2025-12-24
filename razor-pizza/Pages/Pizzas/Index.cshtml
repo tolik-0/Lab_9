@@ -1,0 +1,75 @@
+﻿@page
+@model razor_pizza.Pages.Pizzas.IndexModel
+@{
+    ViewData["Title"] = "Список піц";
+}
+<style>
+  :root {
+    --bg: #0b1224;
+    --panel: linear-gradient(135deg, #111827 0%, #0b1224 100%);
+    --border: #1f2937;
+    --text: #e5e7eb;
+    --muted: #a1a8b5;
+    --accent: #8b5cf6;
+    --accent-2: #38bdf8;
+    --danger: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; }
+  .wrap {
+    max-width: 960px; margin: 2rem auto; padding: 1.75rem;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+  }
+  h1 { margin: 0 0 0.35rem; letter-spacing: 0.03em; }
+  .muted { color: var(--muted); margin: 0 0 1.1rem; }
+  .btn, .btn-danger {
+    display: inline-block; min-width: 120px; text-align: center;
+    padding: 0.6rem 1.05rem; border-radius: 12px;
+    text-decoration: none; font-weight: 700;
+  }
+  .btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #0b1224; box-shadow: 0 10px 25px rgba(56,189,248,0.25);
+  }
+  .btn-danger {
+    background: var(--danger); color: #fff; border: 0; cursor: pointer;
+  }
+  .table-wrap { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #0f172a; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 0.75rem 0.9rem; text-align: left; }
+  th { background: #111827; color: var(--text); font-weight: 700; letter-spacing: 0.01em; }
+  tr:nth-child(even) { background: #0d1426; }
+  tr:nth-child(odd) { background: #0f172a; }
+  .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  form { margin: 0; }
+</style>
+
+<div class="wrap">
+  <h1>Список піц</h1>
+  <p class="muted">Доступні позиції та їхня ціна.</p>
+  <p><a asp-page="Create" class="btn">Додати нову піцу</a></p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Назва</th><th>Ціна, ₴</th><th>Наявність</th><th>Дії</th></tr>
+      </thead>
+      <tbody>
+      @foreach (var pizza in Model.Pizzas)
+      {
+        <tr>
+          <td>@pizza.Name</td>
+          <td>@pizza.Price.ToString("0.00")</td>
+          <td>@(pizza.IsAvailable ? "В наявності" : "Немає")</td>
+          <td class="actions">
+            <a asp-page="Edit" asp-route-id="@pizza.Id" class="btn">Редагувати</a>
+            <form method="post" asp-page-handler="Delete" asp-route-id="@pizza.Id">
+              <button type="submit" class="btn-danger">Видалити</button>
+            </form>
+          </td>
+        </tr>
+      }
+      </tbody>
+    </table>
+  </div>
+</div>
